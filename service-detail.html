@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details - FreelancePro</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text x='50' y='70' font-size='60' fill='white' text-anchor='middle' font-family='Arial' font-weight='bold'>FP</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="service-detail-page">
+    <section class="service-detail">
+        <div class="service-container">
+            <div class="service-image">
+                <img class="service-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Service Image">
+            </div>
+            <div class="service-info">
+                <h1 class="service-title">Website Development Service</h1>
+                <p class="rating">⭐ 4.9 (127 reviews)</p>
+                <p class="price">Starting at <span>$99</span></p>
+
+                <h3>Service Description</h3>
+                <p class="service-desc">I will create a modern, responsive website for your business using HTML, CSS, JavaScript and React. 100% mobile friendly, fast loading, SEO optimized.</p>
+
+                <h3>What's Included:</h3>
+                <ul>
+                    <li>5 Page Responsive Website</li>
+                    <li>Mobile + Tablet Friendly</li>
+                    <li>Contact Form Setup</li>
+                    <li>Basic SEO Setup</li>
+                    <li>2 Free Revisions</li>
+                </ul>
+
+                <button class="order-btn">Order Now - $99</button>
+                <a href="services.html" class="seller-link">← Back to Services</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 FreelancePro. All rights reserved.</p>
+    </footer>
+
+  <script>
+const services = {
+    website: {
+        title: "Website Development",
+        img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600",
+        desc: "Custom responsive websites using HTML, CSS, React. 100% mobile friendly, fast loading, SEO optimized. 5 days delivery with 2 revisions.",
+        price: "$99" // Price add kar di
+    },
+    logo: {
+        title: "Logo Design",
+        img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600",
+        desc: "Unique brand logos that make you stand out. 3 concepts, unlimited revisions, all file formats: AI, PSD, PNG, JPG.",
+        price: "$49"
+    },
+    seo: {
+        title: "SEO Optimization",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600",
+        desc: "Rank higher on Google and get more traffic. Keyword research, on-page SEO, technical audit, and quality backlinks.",
+        price: "$149"
+    },
+    content: {
+        title: "Content Writing",
+        img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600",
+        desc: "Engaging blog posts and website content that converts. SEO optimized, plagiarism free, delivered in 3 days.",
+        price: "$29"
+    },
+    uiux: {
+        title: "UI/UX Design",
+        img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600",
+        desc: "Modern app and website interfaces. Wireframes, high-fidelity design in Figma, clickable prototype included.",
+        price: "$199"
+    },
+    ecommerce: {
+        title: "E-commerce Store",
+        img: "https://images.unsplash.com/photo-1557821552-17105176677c?w=600",
+        desc: "Shopify, WooCommerce store setup. Product upload, payment gateway, shipping setup. Ready to sell in 7 days.",
+        price: "$299"
+    },
+    social: {
+        title: "Social Media Ads",
+        img: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=600",
+        desc: "Facebook & Instagram ad campaigns that bring sales. Audience targeting, ad creatives, daily optimization.",
+        price: "$79"
+    },
+    resume: {
+        title: "Resume Writing",
+        img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600",
+        desc: "Professional resumes that got you hired. ATS optimized, modern design, cover letter included. 24hr delivery.",
+        price: "$39"
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const service = params.get('service');
+
+if(services[service]) {
+    document.querySelector('.service-title').textContent = services[service].title;
+    document.querySelector('.service-img').src = services[service].img;
+    document.querySelector('.service-img').alt = services[service].title;
+    document.querySelector('.service-desc').textContent = services[service].desc;
+
+    // Price bhi update karo
+    document.querySelector('.price span').textContent = services[service].price;
+
+    // Button ka text bhi update karo
+    document.querySelector('.order-btn').textContent = `Order Now - ${services[service].price}`;
+
+    document.title = services[service].title + " - FreelancePro";
+} else {
+    // Agar service na mile to default website wali dikhao
+    document.querySelector('.price span').textContent = services.website.price;
+    document.querySelector('.order-btn').textContent = `Order Now - ${services.website.price}`;
+}
+</script>
